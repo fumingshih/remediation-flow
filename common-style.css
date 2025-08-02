@@ -1,0 +1,240 @@
+
+/*
+ * =========================================
+ * Restored Company CSS File
+ * =========================================
+ * This file consolidates the design system's styles,
+ * including color palettes, theming variables, base styles,
+ * and component-specific rules.
+ */
+
+/* =========================================
+ * Root & Theming Variables
+ * ========================================= */
+ :root {
+    /* Base Breakpoints */
+    --breakpoint-xs: 0;
+    --breakpoint-sm: 576px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 992px;
+    --breakpoint-xl: 1200px;
+ 
+    /* Base Font Families */
+    --font-family-sans-serif: "Lato", sans-serif;
+    --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+ 
+    /* Base Colors */
+    --color-blue: #006fcc;
+    --color-indigo: #6610f2;
+    --color-purple: #6f42c1;
+    --color-pink: #e83e8c;
+    --color-red: #e14e4e;
+    --color-orange: #f8cb00;
+    --color-yellow: #fad957;
+    --color-green: #6bd66b;
+    --color-teal: #20c997;
+    --color-cyan: #17a2b8;
+    --color-white: #fff;
+    --color-black: #000;
+ 
+    /* Grayscale Palette */
+    --color-gray: #b8b8b8;
+    --color-gray-20: #eaebeb;
+    --color-gray-50: #f9f9f9;
+    --color-gray-60: #707070;
+    --color-gray-100: #f4f5f5;
+    --color-gray-200: #eaebeb;
+    --color-gray-300: #dadbdb;
+    --color-gray-400: #b8b8b8;
+    --color-gray-500: #929191;
+    --color-gray-600: #707070;
+    --color-gray-700: #575757;
+    --color-gray-800: #484848;
+    --color-gray-900: #333;
+    --color-gray-950: #242424;
+    --color-gray-1000: #1a1a1a;
+    --color-gray-1050: #0d0d0d;
+ 
+    /* SD-WAN Specific Variables (Light Theme) */
+    --sdwan-primary: #85c8ff;
+    --sdwan-page-bg-primary: #fff;
+    --sdwan-page-bg-secondary: #f4f5f5;
+    --sdwan-table-bg-stripe: #f9f9f9;
+    --sdwan-table-bg-row-hover: #cfe8fc;
+    --sdwan-table-bg-row-active: #85c8ff;
+    --sdwan-divider-line: #dadbdb;
+    --sdwan-divider-line-active: #006fcc;
+    --sdwan-text-primary: #333;
+    --sdwan-text-secondary: #707070;
+    --sdwan-text-tertiary: #929191;
+    --sdwan-text-hint: #929191;
+    --sdwan-text-error: #d13c3c;
+    --sdwan-text-success: #02832a;
+    --sdwan-text-link: #006fcc;
+    --sdwan-text-link-disabled: #b8b8b8;
+    --sdwan-severity-critical: #8f000e;
+    --sdwan-severity-error: #d13c3c;
+    --sdwan-severity-warning: #ef9700;
+    --sdwan-severity-success: #1db846;
+ 
+     /* Tailwind CSS Base Variables */
+    --tw-border-spacing-x: 0;
+    --tw-border-spacing-y: 0;
+    --tw-translate-x: 0;
+    --tw-translate-y: 0;
+    --tw-rotate: 0;
+    --tw-skew-x: 0;
+    --tw-skew-y: 0;
+    --tw-scale-x: 1;
+    --tw-scale-y: 1;
+    --tw-ring-offset-width: 0px;
+    --tw-ring-offset-color: #fff;
+    --tw-ring-color: #128df280;
+    --tw-shadow: 0 0 #0000;
+ 
+    /* TWDS Design System Tokens */
+    --twds-background-color-plane: color-mix(in oklab, #f8fafb 92%, #0000);
+    --twds-box-shadow-100: var(--twds-box-shadow-100-light);
+    --twds-box-shadow-200: var(--twds-box-shadow-200-light);
+    --twds-box-shadow-300: var(--twds-box-shadow-300-light);
+    --twds-box-shadow-400: var(--twds-box-shadow-400-light);
+    --twds-box-shadow-100-light: #00000014 0px 1px 4px 0px, #00000014 0px 2px 8px 0px;
+    --twds-box-shadow-200-light: #00000014 0px 1px 4px 0px, #0000001f 0px 4px 12px 0px;
+    --twds-box-shadow-300-light: #00000014 0px 1px 4px 0px, #00000029 0px 6px 16px 0px;
+    --twds-box-shadow-400-light: #00000014 0px 1px 4px 0px, #0003 0px 8px 20px 0px;
+    --twds-box-shadow-100-dark: #0000003d 0px 1px 4px 0px, #0000003d 0px 2px 8px 0px;
+    --twds-box-shadow-200-dark: #0000003d 0px 1px 4px 0px, #00000052 0px 4px 12px 0px;
+    --twds-box-shadow-300-dark: #0000003d 0px 1px 4px 0px, #0006 0px 6px 16px 0px;
+    --twds-box-shadow-400-dark: #0000003d 0px 1px 4px 0px, #0000007a 0px 8px 20px 0px;
+ }
+ 
+ 
+ /* =========================================
+  * Dark Theme Variables
+  * ========================================= */
+ .tw-dark, .twds-dark, [data-theme=dark] {
+    color-scheme: dark;
+ 
+    /* Generic UI Controls */
+    --gen-ui-ctrl-border-color-active: #a3c7fa;
+    --gen-ui-ctrl-border-color: #9291914d;
+    --gen-ui-ctrl-bg-color: #3b3b3b;
+    --gen-ui-bg-secondary-color-parts: 102 102 102;
+    --gen-ui-toolbar-button-bg-active: rgb(var(--gen-ui-bg-secondary-color-parts) / 60%);
+    --gen-ui-bg-secondary-hover-color: rgb(var(--gen-ui-bg-secondary-color-parts) / 35%);
+    --gen-ui-text-primary-parts: 240 244 247;
+    --gen-ui-text-secondary-parts: 184 184 184;
+    --gen-ui-button-primary-background-color: #004c9d;
+    --gen-ui-button-primary-background-color-hover: #006fcc;
+ 
+    /* TWDS Dark Theme Tokens */
+    --twds-color-critical: #d10000;
+    --twds-color-error: #f26969;
+    --twds-color-warning: #ffa947;
+    --twds-color-caution: #ffe57a;
+    --twds-color-low: #128df2;
+    --twds-color-info: #929191;
+    --twds-text-color-primary: #f0f4f7;
+    --twds-text-color-secondary: #a6adb2;
+    --twds-text-color-link: #38a5ff;
+    --twds-text-color-disabled: #656f76;
+    --twds-text-color-success: #33ccb8;
+    --twds-text-color-error: #f26969;
+    --twds-box-shadow-100: var(--twds-box-shadow-100-dark);
+    --twds-box-shadow-200: var(--twds-box-shadow-200-dark);
+    --twds-box-shadow-300: var(--twds-box-shadow-300-dark);
+    --twds-box-shadow-400: var(--twds-box-shadow-400-dark);
+    --twds-page-background-color: #0b0f12;
+    --twds-popover-background-color: color-mix(in oklab, #1f272e 92%, #0000);
+    --twds-data-grid-header-background-color: #181f25;
+    --twds-data-grid-row-border-color: #262f36;
+    --twds-data-grid-row-background-color-hover: #222b33;
+    --twds-data-grid-row-background-color-selected: #262f36;
+ 
+    /* SD-WAN Dark Theme Variables */
+    --sdwan-primary: #38a5ff;
+    --sdwan-page-bg-primary: #0d0d0d;
+    --sdwan-page-bg-secondary: #000;
+    --sdwan-table-bg-stripe: #1a1a1a;
+    --sdwan-table-bg-row-hover: #484848;
+    --sdwan-table-bg-row-active: #333;
+    --sdwan-text-primary: #f4f5f5;
+    --sdwan-text-secondary: #dadbdb;
+    --sdwan-text-tertiary: #b8b8b8;
+    --sdwan-text-link: #38a5ff;
+ }
+ 
+ /* =========================================
+  * Base & Reset Styles
+  * ========================================= */
+ *,
+ *::before,
+ *::after,
+ ::backdrop {
+    box-sizing: border-box;
+    --tw-border-spacing-x: 0;
+    --tw-border-spacing-y: 0;
+    --tw-translate-x: 0;
+    --tw-translate-y: 0;
+    --tw-rotate: 0;
+    --tw-skew-x: 0;
+    --tw-skew-y: 0;
+    --tw-scale-x: 1;
+    --tw-scale-y: 1;
+    --tw-ring-offset-width: 0px;
+    --tw-ring-offset-color: #fff;
+    --tw-ring-color: #128df280;
+    --tw-shadow: 0 0 #0000;
+ }
+ 
+ html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    font-family: sans-serif;
+    line-height: 1.15;
+ }
+ 
+ body {
+    margin: 0;
+    font-family: Lato, sans-serif;
+    font-size: 1rem; /* Normalized to 16px */
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: left;
+    background-color: #fff;
+    color: #333;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "kern";
+    text-rendering: optimizeLegibility;
+ }
+ 
+ .tw-dark body, body.twds-dark {
+    background-color: #0d0d0d;
+    color: #f4f5f5;
+ }
+ 
+ script {
+   display: none;
+ }
+ 
+ /* =========================================
+  * CKEditor Specific Styles (Third-Party)
+  * ========================================= */
+ :root {
+    --ck-border-radius: 2px;
+    --ck-color-base-background: #fff;
+    --ck-color-base-border: #c4c4c4;
+    --ck-color-base-text: #333;
+    --ck-color-focus-border: hsl(208, 79%, 51%);
+    --ck-color-text: var(--ck-color-base-text);
+    --ck-color-shadow-drop: rgba(0, 0, 0, 0.15);
+    --ck-color-button-default-background: transparent;
+    --ck-color-button-default-hover-background: #e6e6e6;
+    --ck-spacing-standard: 0.6em;
+    --ck-z-modal: 1000; /* Above default z-index */
+ }
+ 
+ 
+ 
+ 
